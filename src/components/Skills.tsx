@@ -1,64 +1,47 @@
 import React from 'react';
-import { Code, Database, Wrench, Palette } from 'lucide-react';
+import { skills } from '../data/portfolio';
 
-const Skills = () => {
-  const skillCategories = [
-    {
-      title: 'Languages',
-      icon: <Code className="w-6 h-6" />,
-      skills: ['C', 'Python', 'HTML', 'CSS', 'JavaScript', 'TypeScript'],
-      gradient: 'from-blue-500 to-cyan-500'
-    },
-    {
-      title: 'Frameworks',
-      icon: <Database className="w-6 h-6" />,
-      skills: ['React', 'Next.js', 'Node.js', 'Express.js', 'Three.js', 'R3F'],
-      gradient: 'from-purple-500 to-pink-500'
-    },
-    {
-      title: 'Tools',
-      icon: <Wrench className="w-6 h-6" />,
-      skills: ['Git', 'GitHub', 'Postman', 'Figma', 'VS Code', 'MongoDB'],
-      gradient: 'from-green-500 to-teal-500'
-    },
-    {
-      title: 'Design & Others',
-      icon: <Palette className="w-6 h-6" />,
-      skills: ['TailwindCSS', 'UI/UX', 'Responsive Design', 'REST APIs', 'Problem Solving', 'Team Work'],
-      gradient: 'from-orange-500 to-red-500'
-    }
-  ];
+const Skills: React.FC = () => {
+  const skillCategories = {
+    technical: skills.filter(skill => skill.category === 'technical'),
+    tools: skills.filter(skill => skill.category === 'tools'),
+    soft: skills.filter(skill => skill.category === 'soft')
+  };
+
+  const categoryColors = {
+    technical: 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200',
+    tools: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200',
+    soft: 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200'
+  };
+
+  const categoryTitles = {
+    technical: 'Technical Skills',
+    tools: 'Tools & Platforms',
+    soft: 'Soft Skills'
+  };
 
   return (
-    <section id="skills" className="py-20 px-4 bg-gray-800/50">
+    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-          Skills & Technologies
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-gray-900 dark:text-white">
+          Skills
         </h2>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillCategories.map((category) => (
-            <div
-              key={category.title}
-              className="bg-gray-800/50 border border-gray-700 rounded-2xl p-8 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300"
-            >
-              {/* Category Header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`p-3 bg-gradient-to-r ${category.gradient} rounded-xl text-white`}>
-                  {category.icon}
-                </div>
-                <h3 className="text-2xl font-bold text-white">{category.title}</h3>
-              </div>
-
-              {/* Skills Grid */}
-              <div className="grid grid-cols-2 gap-3">
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill}
-                    className="bg-gray-700/50 rounded-lg p-3 text-center border border-gray-600/50 hover:border-purple-500/50 hover:bg-gray-600/50 transition-all duration-300"
+        <div className="space-y-12">
+          {Object.entries(skillCategories).map(([category, categorySkills]) => (
+            <div key={category} className="space-y-6">
+              <h3 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 text-center">
+                {categoryTitles[category as keyof typeof categoryTitles]}
+              </h3>
+              <div className="flex flex-wrap justify-center gap-3">
+                {categorySkills.map((skill, index) => (
+                  <span
+                    key={index}
+                    className={`px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-md ${
+                      categoryColors[category as keyof typeof categoryColors]
+                    }`}
                   >
-                    <span className="text-sm font-medium text-gray-300">{skill}</span>
-                  </div>
+                    {skill.name}
+                  </span>
                 ))}
               </div>
             </div>
