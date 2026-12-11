@@ -1,0 +1,16 @@
+export { Bookshelf } from './Bookshelf';
+export { Character } from './Character';
+export { DeskDiary } from './DeskDiary';
+export { DeskEnvelope } from './DeskEnvelope';
+export { DeskItems } from './DeskItems';
+export { Hotspot, HotspotOverlay, HotspotProvider } from './Hotspot';
+export { HOTSPOTS } from './hotspotConfig';
+export type { HotspotBounds, HotspotConfig } from './hotspotConfig';
+export { PhotoWall } from './PhotoWall';
+export { Room } from './Room';
+export type { RoomProps } from './Room';
+export { RoomDecor } from './RoomDecor';
+export { SceneDefs } from './SceneDefs';
+export { WallAndFloor } from './WallAndFloor';
+export { WindowView } from './WindowView';
+export type { WindowViewProps } from './WindowView';

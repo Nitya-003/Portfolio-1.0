@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Little World of Nitya — Design System Tokens & Tactile Utilities
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-accent: 'Caveat', cursive;
+
+  /* Radii & Shadows */
+  --radius-paper: 18px 14px 20px 15px / 14px 19px 15px 18px;
+  --radius-soft: 14px;
+  --radius-pill: 9999px;
+
+  /* Raw Day Palette */
+  --color-cream: #fff6e5;
+  --color-paper: #fbebd0;
+  --color-sage: #a8b89a;
+  --color-deep-sage: #6f8f6b;
+  --color-blush: #f4c9c4;
+  --color-rose: #e3a5a0;
+  --color-wood: #b98b5e;
+  --color-dark-wood: #7e5636;
+  --color-sky: #bfe3e8;
+  --color-sun: #ffd58a;
+  --color-ink: #4a3f36;
+
+  /* Raw Night Palette */
+  --color-deep-navy: #232a45;
+  --color-dusk: #343d63;
+  --color-moon: #e8e4d0;
+  --color-lamp: #ffc873;
+  --color-night-sage: #4f6b5a;
+  --color-night-wood: #5b4030;
+  --color-ink-light: #f3ebdd;
+
+  /* Inline SVG feTurbulence subtle paper grain (no external image assets) */
+  --paper-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23grain)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Day Theme (default / light)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='day'],
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: var(--color-cream);
+  --bg-surface: var(--color-paper);
+  --bg-surface-alt: var(--color-cream);
+  --bg-elevated: #fff9ee;
+
+  /* Contrast-verified text tokens (all >= 4.5:1 AA on their surfaces) */
+  --text-primary: var(--color-ink);        /* 9.52:1 on cream, 8.71:1 on paper */
+  --text-secondary: #6b5d52;               /* 5.91:1 on cream, 5.40:1 on paper */
+  --text-accent-aa: #4b6648;               /* 5.94:1 on cream, 5.43:1 on paper */
+  --text-error: #9e2a2b;                   /* 6.35:1 on paper */
+
+  /* Interactive & surface fills */
+  --bg-accent: var(--color-sage);
+  --bg-accent-hover: #99ab89;
+  --text-on-accent: var(--color-ink);      /* 4.86:1 on sage */
+
+  --bg-blush: var(--color-blush);
+  --text-on-blush: var(--color-ink);       /* 6.81:1 on blush */
+
+  --bg-chip: #f2dfc0;
+  --bg-chip-sage: #dce4d2;
+  --bg-chip-blush: var(--color-blush);
+  --border-chip: rgba(126, 86, 54, 0.24);
+
+  /* Wood surfaces & high-contrast wooden hotspot tags */
+  --wood-base: var(--color-wood);
+  --wood-grain: var(--color-dark-wood);
+  --bg-wood-label: var(--color-dark-wood);
+  --text-on-wood: var(--color-cream);      /* 5.98:1 on dark-wood */
+
+  /* Borders & Focus */
+  --border-paper: rgba(126, 86, 54, 0.24);
+  --border-subtle: rgba(74, 63, 54, 0.14);
+  --focus-ring: var(--color-deep-sage);
+  --focus-ring-halo: rgba(111, 143, 107, 0.25);
+
+  /* Shadows */
+  --shadow-paper:
+    0 1px 2px rgba(74, 63, 54, 0.08),
+    0 10px 26px -8px rgba(126, 86, 54, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-soft: 0 6px 18px -6px rgba(74, 63, 54, 0.16);
+  --shadow-wood:
+    0 3px 0 #5f3e24,
+    0 8px 18px -6px rgba(74, 63, 54, 0.28),
+    inset 0 1px 0 rgba(255, 246, 229, 0.28);
+
+  /* Textures & Accents */
+  --grain-opacity: 0.14;
+  --wash-1: rgba(244, 201, 196, 0.45);
+  --wash-2: rgba(191, 227, 232, 0.48);
+  --wash-3: rgba(255, 213, 138, 0.34);
+  --wash-4: rgba(168, 184, 154, 0.3);
+  --tape-bg: rgba(168, 184, 154, 0.56);
+  --tape-stripe: rgba(255, 246, 229, 0.35);
+  --pin-bg: var(--color-rose);
+  --pin-rim: #c47e78;
+
+  /* Skill Book Spine Tokens (Day, AA verified) */
+  --spine-programming-bg: var(--color-rose);
+  --spine-programming-fg: var(--color-ink);
+  --spine-web-bg: var(--color-sage);
+  --spine-web-fg: var(--color-ink);
+  --spine-aiml-bg: var(--color-sky);
+  --spine-aiml-fg: var(--color-ink);
+  --spine-db-bg: var(--color-sun);
+  --spine-db-fg: var(--color-ink);
+  --spine-tools-bg: var(--color-dark-wood);
+  --spine-tools-fg: var(--color-cream);
+  --spine-cs-bg: var(--color-blush);
+  --spine-cs-fg: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Night Theme (dark)
+   -------------------------------------------------------------------------- */
+[data-theme='night'],
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: var(--color-deep-navy);
+  --bg-surface: var(--color-dusk);
+  --bg-surface-alt: #2b3354;
+  --bg-elevated: #3d4772;
+
+  /* Contrast-verified text tokens (all >= 4.5:1 AA on their surfaces) */
+  --text-primary: var(--color-ink-light);  /* 11.92:1 on deep-navy, 8.90:1 on dusk */
+  --text-secondary: #c8c3b8;               /* 8.03:1 on deep-navy, 6.00:1 on dusk */
+  --text-accent-aa: var(--color-lamp);     /* 9.24:1 on deep-navy, 6.90:1 on dusk */
+  --text-error: #ffb4b4;                   /* 6.24:1 on dusk */
+
+  /* Interactive & surface fills */
+  --bg-accent: var(--color-night-sage);
+  --bg-accent-hover: #5c7d69;
+  --text-on-accent: var(--color-ink-light); /* 4.95:1 on night-sage */
+
+  --bg-blush: #4e4568;
+  --text-on-blush: var(--color-ink-light);
+
+  --bg-chip: #293152;
+  --bg-chip-sage: var(--color-night-sage);
+  --bg-chip-blush: #4e4568;
+  --border-chip: rgba(232, 228, 208, 0.2);
+
+  /* Wood surfaces & high-contrast wooden hotspot tags */
+  --wood-base: var(--color-night-wood);
+  --wood-grain: #3d2a1e;
+  --bg-wood-label: var(--color-night-wood);
+  --text-on-wood: var(--color-ink-light);  /* 7.99:1 on night-wood */
+
+  /* Borders & Focus */
+  --border-paper: rgba(232, 228, 208, 0.16);
+  --border-subtle: rgba(243, 235, 221, 0.12);
+  --focus-ring: var(--color-deep-sage);
+  --focus-ring-halo: rgba(111, 143, 107, 0.35);
+
+  /* Shadows */
+  --shadow-paper:
+    0 2px 4px rgba(10, 14, 28, 0.4),
+    0 14px 30px -10px rgba(8, 11, 24, 0.6),
+    inset 0 1px 0 rgba(232, 228, 208, 0.1);
+  --shadow-soft: 0 8px 20px -6px rgba(8, 11, 24, 0.52);
+  --shadow-wood:
+    0 3px 0 #312016,
+    0 10px 20px -6px rgba(8, 11, 24, 0.6),
+    inset 0 1px 0 rgba(243, 235, 221, 0.14);
+
+  /* Textures & Accents */
+  --grain-opacity: 0.18;
+  --wash-1: rgba(52, 61, 99, 0.72);
+  --wash-2: rgba(79, 107, 90, 0.36);
+  --wash-3: rgba(255, 200, 115, 0.16);
+  --wash-4: rgba(232, 228, 208, 0.1);
+  --tape-bg: rgba(79, 107, 90, 0.72);
+  --tape-stripe: rgba(243, 235, 221, 0.14);
+  --pin-bg: var(--color-lamp);
+  --pin-rim: #b88435;
+
+  /* Skill Book Spine Tokens (Night, AA verified) */
+  --spine-programming-bg: #6d454b;
+  --spine-programming-fg: var(--color-ink-light);
+  --spine-web-bg: var(--color-night-sage);
+  --spine-web-fg: var(--color-ink-light);
+  --spine-aiml-bg: #37566a;
+  --spine-aiml-fg: var(--color-ink-light);
+  --spine-db-bg: #6b532b;
+  --spine-db-fg: var(--color-ink-light);
+  --spine-tools-bg: var(--color-night-wood);
+  --spine-tools-fg: var(--color-ink-light);
+  --spine-cs-bg: #56486e;
+  --spine-cs-fg: var(--color-ink-light);
+}
+
+/* --------------------------------------------------------------------------
+   Base Typography & Document Defaults
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    font-size: 16px;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: max(1rem, 16px);
+    line-height: 1.65;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition:
+      background-color 1.2s ease,
+      color 1.2s ease,
+      border-color 1.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-ring-halo);
+}
+
+/* --------------------------------------------------------------------------
+   Reusable Texture & Craft Utilities
+   -------------------------------------------------------------------------- */
+
+/* Parchment panel with subtle feTurbulence paper grain and organic deckle corners */
+.paper {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--paper-grain-svg);
+  background-size: 220px 220px;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paper > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional subtle torn-edge variant */
+.paper-torn {
+  border-radius: 16px 12px 19px 13px / 13px 18px 12px 17px;
+  box-shadow:
+    var(--shadow-paper),
+    0 0 0 2px var(--bg-surface),
+    0 0 0 3px var(--border-paper);
+}
+
+/* Wood grain via layered repeating linear gradients */
+.wood {
+  position: relative;
+  background-color: var(--bg-wood-label);
+  color: var(--text-on-wood);
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(35, 20, 10, 0.14) 0px,
+      rgba(35, 20, 10, 0.14) 3px,
+      transparent 3px,
+      transparent 16px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 45%,
+      rgba(20, 12, 6, 0.18) 100%
+    );
+  box-shadow: var(--shadow-wood);
+}
+
+/* Soft watercolor atmospheric wash using layered gradients + SVG grain */
+.watercolor-wash {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 14% 18%, var(--wash-1) 0%, transparent 48%),
+    radial-gradient(circle at 86% 14%, var(--wash-2) 0%, transparent 50%),
+    radial-gradient(circle at 74% 82%, var(--wash-3) 0%, transparent 46%),
+    radial-gradient(circle at 22% 84%, var(--wash-4) 0%, transparent 48%);
+}
+
+.watercolor-wash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--paper-grain-svg);
+  background-size: 220px 220px;
+  opacity: calc(var(--grain-opacity) * 0.85);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.watercolor-wash > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Translucent masking tape strip with notched edges */
+.washi-tape {
+  display: inline-block;
+  width: 72px;
+  height: 20px;
+  background-color: var(--tape-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--tape-stripe) 0px,
+    var(--tape-stripe) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  box-shadow: 0 2px 5px rgba(74, 63, 54, 0.16);
+  clip-path: polygon(
+    0% 10%,
+    4% 0%,
+    96% 2%,
+    100% 14%,
+    97% 50%,
+    100% 88%,
+    95% 100%,
+    3% 98%,
+    0% 85%,
+    3% 48%
+  );
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Tactile thumbtack / pushpin */
+.pin {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 32%,
+    rgba(255, 255, 255, 0.72) 0%,
+    var(--pin-bg) 38%,
+    var(--pin-rim) 100%
+  );
+  box-shadow:
+    0 2px 4px rgba(35, 26, 20, 0.34),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}

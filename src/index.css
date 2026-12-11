@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+@import "./styles/tokens.css";
+@import "./styles/animations.css";
